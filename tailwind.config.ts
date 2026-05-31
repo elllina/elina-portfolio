@@ -9,46 +9,44 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        display: ["'Playfair Display'", "serif"],
-        body: ["'DM Sans'", "sans-serif"],
-        mono: ["'DM Mono'", "monospace"],
+        display: ["Syne", "sans-serif"],
+        body: ["DM Sans", "sans-serif"],
+        mono: ["DM Mono", "monospace"],
       },
       colors: {
-        violet: {
-          50: "#f5f3ff",
-          100: "#ede9fe",
-          200: "#ddd6fe",
-          300: "#c4b5fd",
-          400: "#a78bfa",
-          500: "#8b5cf6",
-          600: "#7c3aed",
-          700: "#6d28d9",
-          800: "#5b21b6",
-          900: "#4c1d95",
+        surface: {
+          DEFAULT: "#e8ecf2",
+          raised: "#eef1f6",
         },
+        ink: {
+          DEFAULT: "#12141a",
+          muted: "#5c6370",
+          soft: "#8b929e",
+        },
+        accent: {
+          DEFAULT: "#e85d4a",
+          deep: "#c94a3a",
+        },
+      },
+      boxShadow: {
+        neu: "8px 8px 20px #c5ccd6, -8px -8px 20px #ffffff",
+        "neu-sm": "4px 4px 10px #c5ccd6, -4px -4px 10px #ffffff",
+        "neu-lg": "12px 12px 28px #c5ccd6, -12px -12px 28px #ffffff",
+        "neu-inset":
+          "inset 4px 4px 10px #c5ccd6, inset -4px -4px 10px #ffffff",
       },
       animation: {
         "fade-up": "fadeUp 0.7s ease forwards",
-        "fade-in": "fadeIn 0.5s ease forwards",
-        "slide-in": "slideIn 0.6s ease forwards",
-        float: "float 6s ease-in-out infinite",
+        float: "float 8s ease-in-out infinite",
       },
       keyframes: {
         fadeUp: {
           "0%": { opacity: "0", transform: "translateY(24px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
-        fadeIn: {
-          "0%": { opacity: "0" },
-          "100%": { opacity: "1" },
-        },
-        slideIn: {
-          "0%": { opacity: "0", transform: "translateX(-20px)" },
-          "100%": { opacity: "1", transform: "translateX(0)" },
-        },
         float: {
-          "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-12px)" },
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-10px)" },
         },
       },
     },

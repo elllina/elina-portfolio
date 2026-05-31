@@ -2,6 +2,10 @@
 import { useEffect } from "react";
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
+import AboutOverview from "@/components/AboutOverview";
+import SkillsMarquee from "@/components/SkillsMarquee";
+import ProductRoad from "@/components/ProductRoad";
+import Strategy from "@/components/Strategy";
 import Work from "@/components/Work";
 import About from "@/components/About";
 import Skills from "@/components/Skills";
@@ -32,6 +36,10 @@ export default function Home() {
     <main>
       <Nav />
       <Hero />
+      <AboutOverview />
+      <SkillsMarquee />
+      <ProductRoad />
+      <Strategy />
       <Work />
       <About />
       <Skills />

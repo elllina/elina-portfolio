@@ -12,88 +12,81 @@ export default function Nav() {
   }, []);
 
   const links = [
+    { href: "#road", label: "Road" },
+    { href: "#strategy", label: "Strategy" },
     { href: "#work", label: "Work" },
     { href: "#about", label: "About" },
     { href: "#skills", label: "Skills" },
-    { href: "#writing", label: "Writing" },
     { href: "#contact", label: "Contact" },
   ];
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? "bg-white/90 backdrop-blur-xl border-b border-violet-100 shadow-sm shadow-violet-100/50"
-          : "bg-transparent"
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled ? "py-2" : "py-4"
       }`}
     >
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        {/* Logo */}
-        <a
-          href="#"
-          className="font-display text-lg font-semibold tracking-tight text-gray-900 hover:text-violet-600 transition-colors"
+      <div className="page-container">
+        <div
+          className={`flex items-center justify-between h-14 px-5 rounded-2xl transition-all duration-300 ${
+            scrolled ? "neu-raised" : ""
+          }`}
         >
-          ES<span className="text-violet-500">.</span>
-        </a>
-
-        {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-8">
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="font-body text-sm font-medium text-gray-500 hover:text-gray-900 transition-colors relative group"
-            >
-              {l.label}
-              <span className="absolute -bottom-0.5 left-0 w-0 h-0.5 bg-violet-500 rounded-full transition-all duration-300 group-hover:w-full" />
-            </a>
-          ))}
-        </div>
-
-        {/* CTA */}
-        <a
-          href="mailto:elina@example.com"
-          className="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-violet-600 text-white text-sm font-medium hover:bg-violet-700 transition-all hover:shadow-lg hover:shadow-violet-200 active:scale-95"
-        >
-          Let&apos;s talk
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-            <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
-        </a>
-
-        {/* Mobile menu button */}
-        <button
-          className="md:hidden p-2 rounded-lg hover:bg-violet-50 transition-colors"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
-        >
-          <div className={`w-5 h-0.5 bg-gray-900 transition-all mb-1 ${menuOpen ? "rotate-45 translate-y-1.5" : ""}`} />
-          <div className={`w-5 h-0.5 bg-gray-900 transition-all mb-1 ${menuOpen ? "opacity-0" : ""}`} />
-          <div className={`w-5 h-0.5 bg-gray-900 transition-all ${menuOpen ? "-rotate-45 -translate-y-1.5" : ""}`} />
-        </button>
-      </div>
-
-      {/* Mobile menu */}
-      {menuOpen && (
-        <div className="md:hidden bg-white/95 backdrop-blur-xl border-b border-violet-100 px-6 py-4 flex flex-col gap-4">
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="text-sm font-medium text-gray-700 hover:text-violet-600 transition-colors"
-              onClick={() => setMenuOpen(false)}
-            >
-              {l.label}
-            </a>
-          ))}
           <a
-            href="mailto:elina@example.com"
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-violet-600 text-white text-sm font-medium"
+            href="#"
+            className="font-display font-extrabold text-sm tracking-[0.15em] uppercase text-ink no-underline flex items-center gap-2"
           >
+            <span className="w-8 h-8 rounded-xl neu-flat flex items-center justify-center text-accent font-bold text-sm">
+              E
+            </span>
+            <span className="hidden sm:inline">Elina</span>
+          </a>
+
+          <div className="hidden md:flex items-center gap-1">
+            {links.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                className="px-4 py-2 rounded-xl text-sm font-medium text-ink-muted hover:text-ink transition-colors"
+              >
+                {l.label}
+              </a>
+            ))}
+          </div>
+
+          <a href="mailto:ellesargsyan@gmail.com" className="btn-primary hidden md:inline-flex text-xs py-2.5 px-5">
             Let&apos;s talk
           </a>
+
+          <button
+            className="md:hidden w-10 h-10 rounded-xl neu-flat flex flex-col items-center justify-center gap-1"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle menu"
+          >
+            <span className={`w-4 h-0.5 bg-ink rounded transition-all ${menuOpen ? "rotate-45 translate-y-1.5" : ""}`} />
+            <span className={`w-4 h-0.5 bg-ink rounded transition-all ${menuOpen ? "opacity-0" : ""}`} />
+            <span className={`w-4 h-0.5 bg-ink rounded transition-all ${menuOpen ? "-rotate-45 -translate-y-1.5" : ""}`} />
+          </button>
         </div>
-      )}
+
+        {menuOpen && (
+          <div className="md:hidden mt-3 neu-raised p-4 flex flex-col gap-2">
+            {links.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                className="px-4 py-3 rounded-xl text-sm font-medium text-ink-muted"
+                onClick={() => setMenuOpen(false)}
+              >
+                {l.label}
+              </a>
+            ))}
+            <a href="mailto:ellesargsyan@gmail.com" className="btn-primary justify-center mt-2">
+              Let&apos;s talk
+            </a>
+          </div>
+        )}
+      </div>
     </nav>
   );
 }

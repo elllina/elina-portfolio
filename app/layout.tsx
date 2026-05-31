@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Elina Sargsyan — Product Manager",
   description:
-    "Product Manager with engineering roots. I build products that move metrics, teams that move fast, and systems that scale. AI-fluent, data-driven, and obsessed with clarity.",
+    "Product Manager focused on strategy and direction — aligning vision, goals, and features with the audiences that matter. Engineering roots, AI-native workflow.",
   openGraph: {
     title: "Elina Sargsyan — Product Manager",
     description: "PM portfolio: case studies, shipped products, and the thinking behind them.",

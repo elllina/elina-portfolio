@@ -3,44 +3,68 @@
 const skillGroups = [
   {
     category: "Product Strategy",
-    icon: "◈",
-    skills: ["Product Vision & Roadmap", "OKR Frameworks", "Competitive Analysis", "Market Sizing", "Pricing Strategy", "Build vs Buy"],
+    highlight: true,
+    skills: [
+      "Vision & Roadmap",
+      "OKRs & Outcomes",
+      "Competitive Analysis",
+      "Segment Strategy",
+      "Pricing",
+      "Build vs Buy",
+    ],
   },
   {
     category: "Discovery & Research",
-    icon: "◎",
-    skills: ["User Interviews", "Jobs-to-be-Done", "Usability Testing", "Surveys & Quant Research", "Customer Journey Mapping", "Persona Development"],
+    skills: [
+      "User Interviews",
+      "Jobs-to-be-Done",
+      "Journey Mapping",
+      "Personas",
+      "Usability Testing",
+      "Quant Research",
+    ],
   },
   {
-    category: "Execution",
-    icon: "◐",
-    skills: ["Agile / Scrum", "Sprint Planning", "PRDs & Specs", "Go-to-Market", "Launch Strategy", "Cross-functional Leadership"],
+    category: "Execution & Leadership",
+    skills: [
+      "Agile / Scrum",
+      "PRDs & Specs",
+      "Go-to-Market",
+      "Stakeholder Mgmt",
+      "Prioritization",
+      "Launch Strategy",
+    ],
   },
   {
     category: "Data & AI",
-    icon: "◉",
-    skills: ["SQL", "Mixpanel / Amplitude", "A/B Testing", "Claude Code", "Prompt Engineering", "AI Product Design"],
+    skills: [
+      "SQL",
+      "Mixpanel / Amplitude",
+      "A/B Testing",
+      "AI Product Design",
+      "Prompt Engineering",
+      "Claude / Cursor",
+    ],
   },
   {
-    category: "Design & Dev",
-    icon: "◇",
-    skills: ["Figma", "React (basics)", "REST APIs", "Next.js", "Design Systems", "Prototyping"],
+    category: "Design & Technical",
+    skills: ["Figma", "Prototyping", "React basics", "APIs", "Design Systems"],
   },
   {
     category: "Tools",
-    icon: "◈",
-    skills: ["Jira / Linear", "Notion", "Confluence", "Miro", "Slack", "Loom"],
+    skills: ["Linear", "Jira", "Notion", "Miro", "Confluence", "Loom"],
   },
 ];
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-24 md:py-32 bg-white">
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="mb-16">
-          <p className="font-mono text-xs tracking-widest text-violet-500 uppercase mb-3">Capabilities</p>
-          <h2 className="font-display text-4xl md:text-5xl font-semibold text-gray-900">
-            What I bring to the table
+    <section id="skills" className="py-24 md:py-32">
+      <div className="page-container">
+        <div className="mb-16 section-reveal">
+          <p className="eyebrow mb-3">Capabilities</p>
+          <h2 className="font-display text-4xl md:text-5xl font-extrabold text-ink tracking-tight">
+            Built for
+            <span className="text-accent"> product leadership.</span>
           </h2>
         </div>
 
@@ -48,21 +72,20 @@ export default function Skills() {
           {skillGroups.map((group, i) => (
             <div
               key={group.category}
-              className="section-reveal group bg-gray-50 hover:bg-violet-50 border border-gray-100 hover:border-violet-200 rounded-2xl p-6 transition-all duration-300 card-hover"
+              className={`section-reveal neu-raised p-6 ${
+                group.highlight ? "md:col-span-2 lg:col-span-1 ring-2 ring-accent/20" : ""
+              }`}
               style={{ transitionDelay: `${i * 0.05}s` }}
             >
-              <div className="flex items-center gap-3 mb-4">
-                <span className="text-2xl text-violet-400 group-hover:text-violet-600 transition-colors">
-                  {group.icon}
-                </span>
-                <h3 className="font-semibold text-sm text-gray-900">{group.category}</h3>
-              </div>
-              <div className="flex flex-wrap gap-1.5">
+              <h3 className="font-display font-bold text-sm text-ink mb-4 flex items-center gap-2">
+                {group.highlight && (
+                  <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+                )}
+                {group.category}
+              </h3>
+              <div className="flex flex-wrap gap-2">
                 {group.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="text-xs text-gray-500 group-hover:text-gray-700 bg-white group-hover:bg-violet-50 border border-gray-100 group-hover:border-violet-200 px-2 py-1 rounded-lg transition-all"
-                  >
+                  <span key={skill} className="tag text-[11px]">
                     {skill}
                   </span>
                 ))}
@@ -71,28 +94,21 @@ export default function Skills() {
           ))}
         </div>
 
-        {/* Highlight: AI native */}
-        <div className="mt-8 relative overflow-hidden bg-gradient-to-r from-violet-600 to-violet-800 rounded-2xl p-8 md:p-10">
-          <div className="absolute inset-0 opacity-10"
-            style={{
-              backgroundImage: "linear-gradient(rgba(255,255,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px)",
-              backgroundSize: "40px 40px",
-            }}
-          />
-          <div className="relative flex flex-col md:flex-row items-center justify-between gap-6">
-            <div>
-              <p className="font-mono text-xs text-violet-300 tracking-widest uppercase mb-2">AI × PM</p>
-              <h3 className="font-display text-2xl md:text-3xl font-semibold text-white mb-2">
-                I ship with AI, not just for AI
-              </h3>
-              <p className="text-violet-200 text-sm max-w-lg">
-                I use Claude Code, Cursor, and AI tooling as core workflow — not buzzwords. 
-                This entire portfolio was spec&apos;d, built, and deployed in one day as proof.
-              </p>
-            </div>
-            <div className="flex-shrink-0 bg-white/10 border border-white/20 rounded-xl px-6 py-4 text-center">
-              <div className="font-display text-4xl font-bold text-white">1</div>
-              <div className="text-violet-200 text-xs font-medium mt-1">day to build this</div>
+        <div className="section-reveal mt-8 neu-raised p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6 bg-gradient-to-br from-surface-raised to-surface">
+          <div>
+            <p className="eyebrow mb-2">AI × PM</p>
+            <h3 className="font-display text-2xl font-extrabold text-ink mb-2">
+              I ship with AI, not just for AI
+            </h3>
+            <p className="text-sm text-ink-muted max-w-md">
+              Strategy, specs, and synthesis — accelerated with tools that keep
+              the team focused on outcomes.
+            </p>
+          </div>
+          <div className="neu-pressed rounded-2xl px-8 py-5 text-center shrink-0">
+            <div className="font-display text-4xl font-extrabold text-accent">1</div>
+            <div className="font-mono text-[10px] uppercase tracking-wider text-ink-muted mt-1">
+              day to build this site
             </div>
           </div>
         </div>
